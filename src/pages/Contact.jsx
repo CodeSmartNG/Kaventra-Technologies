@@ -16,7 +16,7 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // This creates an email draft using the user's default email client
-    const mailtoLink = `mailto:kaventratechnologies.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    const mailtoLink = `mailto:kaventratechnologies@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
     window.location.href = mailtoLink;
   };
 
@@ -48,7 +48,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">Email</h3>
-                  <p className="text-gray-600">info@kaventra.com</p>
+                  <p className="text-gray-600"> kaventratechnologies@gmail.com </p>
                   <p className="text-gray-600">support@kaventra.com</p>
                 </div>
               </div>
@@ -73,7 +73,7 @@ const Contact = () => {
                 <div>
                   <h3 className="font-semibold text-gray-900">Office</h3>
                   <p className="text-gray-600">123 Innovation Drive</p>
-                  <p className="text-gray-600">Washington, D.C., USA</p>
+                  <p className="text-gray-600">Katsina, Nigeria</p>
                 </div>
               </div>
             </div>
