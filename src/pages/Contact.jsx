@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle, AlertCircle } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,15 +9,39 @@ const Contact = () => {
     message: ''
   });
 
+  const [status, setStatus] = useState('idle'); // 'idle', 'submitting', 'success', 'error'
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // This creates an email draft using the user's default email client
-    const mailtoLink = `mailto:kaventratechnologies@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-    window.location.href = mailtoLink;
+    setStatus('submitting');
+
+    try {
+      // Your Formspree Endpoint is inserted here
+      const response = await fetch("https://formspree.io/f/mljnrgjb", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (response.ok) {
+        setStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' }); // Clear form
+        
+        // Reset success message after 5 seconds
+        setTimeout(() => setStatus('idle'), 5000);
+      } else {
+        setStatus('error');
+      }
+    } catch (error) {
+      setStatus('error');
+    }
   };
 
   return (
@@ -48,7 +72,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">Email</h3>
-                  <p className="text-gray-600"> kaventratechnologies@gmail.com </p>
+                  <p className="text-gray-600">info@kaventra.com</p>
                   <p className="text-gray-600">support@kaventra.com</p>
                 </div>
               </div>
@@ -60,7 +84,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">Phone</h3>
-                  <p className="text-gray-600">+234 802 102 5168</p>
+                  <p className="text-gray-600">+1 (555) 123-4567</p>
                   <p className="text-gray-600">Mon-Fri from 8am to 5pm</p>
                 </div>
               </div>
@@ -73,7 +97,7 @@ const Contact = () => {
                 <div>
                   <h3 className="font-semibold text-gray-900">Office</h3>
                   <p className="text-gray-600">123 Innovation Drive</p>
-                  <p className="text-gray-600">Katsina, Nigeria</p>
+                  <p className="text-gray-600">Washington, D.C., USA</p>
                 </div>
               </div>
             </div>
@@ -94,6 +118,7 @@ const Contact = () => {
                     type="text" 
                     name="name" 
                     required
+                    value={formData.name}
                     onChange={handleChange}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                     placeholder="John Doe"
@@ -105,6 +130,7 @@ const Contact = () => {
                     type="email" 
                     name="email" 
                     required
+                    value={formData.email}
                     onChange={handleChange}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                     placeholder="john@example.com"
@@ -118,6 +144,7 @@ const Contact = () => {
                   type="text" 
                   name="subject" 
                   required
+                  value={formData.subject}
                   onChange={handleChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                   placeholder="How can we help?"
@@ -130,18 +157,43 @@ const Contact = () => {
                   name="message" 
                   required
                   rows="4"
+                  value={formData.message}
                   onChange={handleChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
                   placeholder="Tell us about your project..."
                 ></textarea>
               </div>
 
+              {/* Status Messages */}
+              {status === 'success' && (
+                <div className="bg-green-50 text-green-700 p-3 rounded-lg flex items-center gap-2 text-sm border border-green-200">
+                  <CheckCircle size={18} />
+                  Message sent successfully! We'll get back to you soon.
+                </div>
+              )}
+
+              {status === 'error' && (
+                <div className="bg-red-50 text-red-700 p-3 rounded-lg flex items-center gap-2 text-sm border border-red-200">
+                  <AlertCircle size={18} />
+                  Something went wrong. Please try again later.
+                </div>
+              )}
+
               <button 
                 type="submit" 
-                className="w-full bg-[#04122e] text-white font-semibold py-3 rounded-lg hover:bg-blue-900 transition-colors flex items-center justify-center gap-2"
+                disabled={status === 'submitting'}
+                className={`w-full font-semibold py-3 rounded-lg transition-colors flex items-center justify-center gap-2 ${
+                  status === 'submitting' 
+                    ? 'bg-gray-400 text-white cursor-not-allowed' 
+                    : 'bg-[#04122e] text-white hover:bg-blue-900'
+                }`}
               >
-                <Send size={18} />
-                Send Message
+                {status === 'submitting' ? 'Sending...' : (
+                  <>
+                    <Send size={18} />
+                    Send Message
+                  </>
+                )}
               </button>
             </form>
           </div>
