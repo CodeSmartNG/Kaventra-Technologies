@@ -76,7 +76,7 @@ const Footer = () => {
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-blue-500 shrink-0 mt-0.5" />
-                <span>123 Innovation Drive,<br />Washington, D.C., USA</span>
+                <span>123 Innovation Drive,<br />Nigeria, Katsina State </span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-blue-500 shrink-0" />
@@ -84,7 +84,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-blue-500 shrink-0" />
-                <a href="tel:+15551234567" className="hover:text-white transition-colors">+1 (555) 123-4567</a>
+                <a href="tel:+234 802 102 5168" className="hover:text-white transition-colors">+234 802 102 5168 </a>
               </li>
             </ul>
           </div>
