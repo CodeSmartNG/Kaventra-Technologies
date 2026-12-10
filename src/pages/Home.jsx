@@ -4,8 +4,8 @@ import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
 import { Icons } from '../components/Icons';
 import HeroImage from '../components/HeroImage';
-import { Rocket, ArrowRight } from 'lucide-react'; // Added for the Ad
-import { Link } from 'react-router-dom'; // Added for the Ad
+import { Rocket, ArrowRight, AppWindow, Globe } from 'lucide-react'; 
+import { Link } from 'react-router-dom'; 
 
 const Home = () => {
   const divisions = [
@@ -15,6 +15,30 @@ const Home = () => {
     { title: "Education Technology", icon: Icons.Education },
     { title: "Government Solutions", icon: Icons.Government },
     { title: "Digital Infrastructure", icon: Icons.Infrastructure },
+  ];
+
+  // ---------------------------------------------------------
+  // ADD YOUR MULTIPLE APP LINKS HERE
+  // ---------------------------------------------------------
+  const featuredApps = [
+    {
+      name: "My First App",
+      description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
+      url: "https://my-first-app.vercel.app", // Paste Link 1 here
+      icon: <Rocket className="w-8 h-8 text-white" />
+    },
+    {
+      name: "My Second App",
+      description: "The ultimate solution for managing your daily tasks and boosting productivity.",
+      url: "https://my-second-app.vercel.app", // Paste Link 2 here
+      icon: <AppWindow className="w-8 h-8 text-white" />
+    },
+    {
+      name: "My Third App",
+      description: "Connect with people globally using our secure, lightning-fast platform.",
+      url: "https://my-third-app.vercel.app", // Paste Link 3 here
+      icon: <Globe className="w-8 h-8 text-white" />
+    }
   ];
 
   return (
@@ -31,39 +55,45 @@ const Home = () => {
       <div className="px-6 md:px-10 lg:px-16 py-16 bg-gray-50 flex-grow">
         
         {/* --------------------------------------------------------- */}
-        {/* FEATURED APP AD / ANNOUNCEMENT                            */}
+        {/* MULTIPLE FEATURED APPS GRID                              */}
         {/* --------------------------------------------------------- */}
-        <div className="max-w-7xl mx-auto mb-16">
-          <div className="bg-gradient-to-r from-[#04122e] to-blue-900 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between shadow-xl relative overflow-hidden group">
-            
-            {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-400/20 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-yellow-400/30 transition-colors duration-500"></div>
+        <div className="max-w-7xl mx-auto mb-20">
+          <div className="flex items-center gap-3 mb-8">
+            <Rocket className="text-blue-600 w-8 h-8" />
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Explore Our Latest Apps</h2>
+          </div>
 
-            <div className="flex items-center gap-6 mb-6 md:mb-0 relative z-10">
-              <div className="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20">
-                <Rocket className="w-10 h-10 text-yellow-400" />
-              </div>
-              <div>
-                <span className="text-yellow-400 text-xs font-bold uppercase tracking-wider mb-1 block">New Launch</span>
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Try our new app!</h2>
-                <p className="text-gray-300 text-sm md:text-base max-w-lg">
-                  Experience the future of technology with our latest software release. Built to solve your biggest challenges.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative z-10 w-full md:w-auto">
-              {/* Replace '#' with your new app's Vercel URL */}
-              <a 
-                href="#" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full md:w-auto bg-[#fbbf24] text-[#04122e] px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-400 transition-all hover:scale-105 shadow-lg"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredApps.map((app, index) => (
+              <div 
+                key={index} 
+                className="bg-gradient-to-br from-[#04122e] to-blue-900 rounded-3xl p-8 shadow-lg relative overflow-hidden group hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
               >
-                Launch App
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </a>
-            </div>
+                {/* Background Glow */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-400/20 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-yellow-400/40 transition-colors duration-500"></div>
+
+                <div className="relative z-10">
+                  <div className="bg-white/10 w-16 h-16 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/20 mb-6">
+                    {app.icon}
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-white mb-3">{app.name}</h3>
+                  <p className="text-gray-300 text-sm leading-relaxed mb-8">
+                    {app.description}
+                  </p>
+
+                  <a 
+                    href={app.url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-full bg-[#fbbf24] text-[#04122e] px-6 py-3 rounded-xl font-bold text-sm hover:bg-yellow-400 transition-all shadow-md"
+                  >
+                    Launch App
+                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
         {/* --------------------------------------------------------- */}
