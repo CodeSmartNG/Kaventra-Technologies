@@ -21,10 +21,28 @@ const Home = () => {
   // ADD YOUR MULTIPLE APP LINKS HERE
   // ---------------------------------------------------------
   const featuredApps = [
-    {
+       {
       name: "My First App",
       description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
       url: "https://my-first-app.vercel.app", // Paste Link 1 here
+      icon: <Rocket className="w-8 h-8 text-white" />
+    },
+       {
+      name: "My First App",
+      description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
+      url: "https://my-first-app.vercel.app", // Paste Link 1 here
+      icon: <Rocket className="w-8 h-8 text-white" />
+    },
+       {
+      name: "My First App",
+      description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
+      url: "https://my-first-app.vercel.app", // Paste Link 1 here
+      icon: <Rocket className="w-8 h-8 text-white" />
+    },
+    {
+      name: "kaventra ERMS SAS",
+      description: "ERMS is a web-based Election Result Management System designed to support structured election data management across Nigeria. The platform provides an organised administrative hierarchy covering states, local government areas, wards, and polling units. It is designed to help manage electoral information, monitor activities, organise polling unit records, and support efficient election result reporting through a centralised digital platform.",
+      url: "https://erms-frontend-mu.vercel.app/", // Paste Link 1 here
       icon: <Rocket className="w-8 h-8 text-white" />
     },
     {
