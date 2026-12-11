@@ -28,9 +28,9 @@ const Home = () => {
       icon: <Rocket className="w-8 h-8 text-white" />
     },
     {
-      name: "My Second App",
-      description: "The ultimate solution for managing your daily tasks and boosting productivity.",
-      url: "https://my-second-app.vercel.app", // Paste Link 2 here
+      name: "kaventra ID Card Maker",
+      description: "Developing a modern ID Card Management Portal for schools, associations, companies, and organizations. The platform is designed to manage member information, upload profile photos, generate professional front-and-back ID cards, create unique membership numbers, and support QR code verification. It aims to simplify member registration, ID card design, management, and printing through an easy-to-use web interface. ",
+      url: "https://codesmartngidcardmaker-frontend.vercel.app/login?redirect=%2Fcards%2Fhistory", // Paste Link 2 here
       icon: <AppWindow className="w-8 h-8 text-white" />
     },
     {
