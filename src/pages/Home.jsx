@@ -34,9 +34,10 @@ const Home = () => {
       icon: <AppWindow className="w-8 h-8 text-white" />
     },
     {
-      name: "My Third App",
-      description: "Connect with people globally using our secure, lightning-fast platform.",
-      url: "https://my-third-app.vercel.app", // Paste Link 3 here
+      name: "Kaventra Monogram Designs",
+      description: "KAVENTRA Embroidery Market is a modern, multi-vendor digital marketplace built by KAVENTRA Technologies that connects embroidery businesses, fashion designers, tailors, and craft makers across Nigeria with high-quality, machine-ready embroidery designs.
+      The platform solves a real problem in the Nigerian embroidery and fashion industry: finding reliable, professionally digitized design files that work on any embroidery machine. Sellers (designers and digitizers) can monetize their creativity, while buyers (tailors, fashion houses, and DIY enthusiasts) get instant access to a wide catalogue of downloadable design files.",
+      url: "https://kaventra-embroidery-theta.vercel.app/", // Paste Link 3 here
       icon: <Globe className="w-8 h-8 text-white" />
     }
   ];
