@@ -9,6 +9,7 @@ import Solutions from './pages/Solutions';
 import Contact from './pages/Contact';
 import Navbar from './components/Navbar'; // We will update this soon
 import Footer from './components/Footer';
+import Careers from './pages/Careers';
 
 // Helper to scroll to top on page change
 const ScrollToTop = () => {
