@@ -13,6 +13,7 @@ const Navbar = () => {
     { name: 'Products', path: '/products' },
     { name: 'Solutions', path: '/solutions' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Careers', path: '/careers' },
   ];
 
   return (
