@@ -22,9 +22,22 @@ const Home = () => {
   // ---------------------------------------------------------
   const featuredApps = [
        {
-      name: "My First App",
-      description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
-      url: "https://my-first-app.vercel.app", // Paste Link 1 here
+      name: "kaventra school management",
+      description: " Kaventra is a modern school management platform built by Kaventra Technologies
+        to help African schools digitize their daily operations. From admissions and attendance to results,
+    fees, and parent engagement, Kaventra gives every stakeholder a powerful, role-specific dashboard — securely,
+    reliably, and at an affordable price.🏫 For School Owners
+
+Manage your entire school from one dashboard — pupils, staff, fees, classes, and subscriptions. Supports both Primary and Secondary sections seamlessly.
+
+👩‍🏫 For Teachers
+
+Mark attendance, publish homework, record results, and communicate with admins — all in one simple, fast portal.
+
+👨‍👩‍👧 For Parents
+
+Track your child's attendance, results, fees, and report cards in real time. Stay connected to the school anytime, anywhere. ",
+      url: "https://code-smart-ng-academic-three.vercel.app/login ", // Paste Link 1 here
       icon: <Rocket className="w-8 h-8 text-white" />
     },
        {
