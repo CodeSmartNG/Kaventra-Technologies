@@ -26,7 +26,8 @@ const Home = () => {
   name: "Kaventra School Management",
   tagline: "Smart School Management, Better Learning.",
   description:
-    "Kaventra is a modern school management platform built by Kaventra Technologies to help African schools digitize their daily operations. From admissions and attendance to results, fees, and parent engagement, Kaventra gives every stakeholder a powerful, role-specific dashboard — securely, reliably, and at an affordable price.\n\n🏫 For School Owners — Manage your entire school from one dashboard: pupils, staff, fees, classes, and subscriptions. Supports both Primary and Secondary sections seamlessly.\n\n👩‍🏫 For Teachers — Mark attendance, publish homework, record results, and communicate with admins in one simple, fast portal.\n\n👨‍👩‍👧 For Parents — Track your child's attendance, results, fees, and report cards in real time. Stay connected to the school anytime, anywhere.",
+    "description:
+  "Kaventra is a modern, multi-tenant school management platform built for African Nursery, Primary, and Secondary schools. Manage pupils, staff, fees, results, attendance, and parent communication — all in one secure, role-based dashboard.", ",
   url: "https://code-smart-ng-academic-three.vercel.app/login",
   icon: <Rocket className="w-8 h-8 text-white" />,
 }
