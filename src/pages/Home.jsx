@@ -30,12 +30,15 @@ const Home = () => {
   url: "https://code-smart-ng-academic-three.vercel.app/login",
   icon: <Rocket className="w-8 h-8 text-white" />,
 },
-       {
-      name: "My First App",
-      description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
-      url: "https://my-first-app.vercel.app", // Paste Link 1 here
-      icon: <Rocket className="w-8 h-8 text-white" />
-    },
+{
+  name: "Kaventra STEM Education",
+  tagline: "Empowering the Next Generation Through Technology and STEM Education.",
+  description:
+    "Kaventra Education System is an online STEM learning platform designed to connect students and teachers through digital education. It provides a platform for learning, teaching, accessing courses, taking quizzes, and monitoring academic progress.\n\nMain Features:\n• Online courses and learning materials\n• Student and teacher dashboards\n• Video-based learning\n• Quizzes and assessments\n• Student progress tracking\n• Online payments for premium learning content\n• Teacher and student communication",
+  url: "https://code-stem-education-system-i5dv.vercel.app/",
+  icon: <Rocket className="w-8 h-8 text-white" />,
+},
+
        {
       name: "My First App",
       description: "A revolutionary tool that helps users do XYZ faster and better than ever before.",
